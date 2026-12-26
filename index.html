@@ -7,8 +7,8 @@
   <meta name="description" content="Кейс экспериментального зина по путевым заметкам Памелы Трэверс: от ритма текста до физической режиссуры чтения."/>
   <title>Московская экскурсия — зин</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
-  <link rel="stylesheet" href="./styles.css?v=20260907-1928"/>
-  <script src="./script.js?v=20260907-1910" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261226-design"/>
+  <script src="./script.js?v=20261226-design" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -18,7 +18,7 @@
       <span class="topbar__square" aria-hidden="true"></span>
       <span>Московская экскурсия</span>
     </a>
-    <nav class="topbar__nav">
+    <nav class="topbar__nav" aria-label="Разделы кейса">
       <a href="#reading">Текст</a>
       <a href="#idea">Идея</a>
       <a href="#prototype">Прототип</a>
@@ -35,17 +35,20 @@
   <main id="main">
     <section class="hero chapter" id="case" data-step="01">
       <div class="hero__copy">
-        <p class="eyebrow">Деконструкция текста → физический зин</p>
         <h1><span>Московская</span><span>экскурсия</span></h1>
         <p class="hero__lead">Экспериментальный зин по путевым заметкам Памелы Трэверс, в котором текст управляет не только взглядом, но и руками читателя</p>
-        <dl class="project-meta">
+        <div class="hero__actions">
+          <a class="hero__start" href="#brief">Начать экскурсию <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="hero__result" href="#result">Смотреть зин</a>
+        </div>
+      </div>
+      <dl class="project-meta">
           <div><dt>Формат</dt><dd>Квадратный зин, 40 страниц, ручные механики</dd></div>
           <div><dt>Роль</dt><dd>Анализ текста, концепция, дизайн и прототип</dd></div>
           <div><dt>Срок</dt><dd>Два дня: от чтения до физического объекта</dd></div>
-        </dl>
-      </div>
+      </dl>
       <figure class="hero__visual">
-        <img src="./assets/01-cover.webp" width="1254" height="1254" alt="Квадратный серый зин с красным квадратом, датой 1934 и красной прошивкой"/>
+        <img src="./assets/01-cover.webp" width="1200" height="1500" fetchpriority="high" alt="Квадратный серый зин с красным квадратом, датой 1934 и красной прошивкой"/>
         <figcaption>Campus DesignWorkout · Do you read me? · June</figcaption>
       </figure>
     </section>
@@ -84,18 +87,18 @@
         <h2 id="analysis-title">Пять проходов по одному тексту</h2>
         <p class="analysis__note" id="analysis-note">Прочитать, подумать, понять</p>
         <div class="analysis__tabs" role="tablist" aria-label="Слои анализа текста">
-          <button class="analysis-tab is-active" role="tab" aria-selected="true" data-note="Прочитать, подумать, понять"><span>01</span>Исходный текст</button>
-          <button class="analysis-tab" role="tab" aria-selected="false" data-note="Что здесь вообще происходит: кто идёт, смотрит, запрещает, торопит, открывает"><span>02</span>Выделить действия</button>
-          <button class="analysis-tab" role="tab" aria-selected="false" data-note="Всё, что задаёт цвет, фактуру, настроение и степень происходящего"><span>03</span>Прилагательные и наречия</button>
-          <button class="analysis-tab" role="tab" aria-selected="false" data-note="Главное в каждом абзаце плюс странные, смешные и цепляющие детали, которые жалко потерять"><span>04</span>Ключевые слова + приколы</button>
-          <button class="analysis-tab" role="tab" aria-selected="false" data-note="Убрать всё лишнее, оставить только смысловой скелет, понять одну из метафор — выделить её"><span>05</span>Только ключевые слова</button>
+          <button class="analysis-tab is-active" role="tab" aria-controls="analysis-paper" aria-selected="true" tabindex="0" data-note="Прочитать, подумать, понять"><span>01</span>Исходный текст</button>
+          <button class="analysis-tab" role="tab" aria-controls="analysis-paper" aria-selected="false" tabindex="-1" data-note="Что здесь вообще происходит: кто идёт, смотрит, запрещает, торопит, открывает"><span>02</span>Выделить действия</button>
+          <button class="analysis-tab" role="tab" aria-controls="analysis-paper" aria-selected="false" tabindex="-1" data-note="Всё, что задаёт цвет, фактуру, настроение и степень происходящего"><span>03</span>Прилагательные и наречия</button>
+          <button class="analysis-tab" role="tab" aria-controls="analysis-paper" aria-selected="false" tabindex="-1" data-note="Главное в каждом абзаце плюс странные, смешные и цепляющие детали, которые жалко потерять"><span>04</span>Ключевые слова + приколы</button>
+          <button class="analysis-tab" role="tab" aria-controls="analysis-paper" aria-selected="false" tabindex="-1" data-note="Убрать всё лишнее, оставить только смысловой скелет, понять одну из метафор — выделить её"><span>05</span>Только ключевые слова</button>
         </div>
       </div>
       <div class="analysis__viewport">
-        <div class="analysis__paper"><div id="analysis-image" aria-hidden="true"></div></div>
-        <button class="analysis__counter" type="button" aria-expanded="false" aria-label="Показать весь исходный текст">
-          <span id="analysis-index">01</span><span class="analysis__counter-total"> / 05</span><span class="analysis__counter-action">ЧИТАТЬ ВЕСЬ ИСХОДНИК ↗</span>
+        <button class="analysis__counter" type="button" aria-expanded="false" aria-controls="analysis-paper" aria-label="Развернуть текст">
+          <span id="analysis-index">01</span><span class="analysis__counter-total"> / 05</span><span class="analysis__counter-action">Развернуть текст</span>
         </button>
+        <div class="analysis__paper" id="analysis-paper"><div id="analysis-image" aria-hidden="true"></div></div>
       </div>
     </section>
 
@@ -120,7 +123,7 @@
 
     <section class="spread-feature spread-feature--flap">
       <figure>
-        <img src="./assets/03-d-flap.webp" width="1448" height="1086" alt="Разворот зина с красным клапаном в форме буквы Д и текстом о бескрайнем пейзаже" loading="lazy"/>
+        <img src="./assets/03-d-flap.webp" width="1200" height="1500" alt="Разворот зина с красным клапаном в форме буквы Д и текстом о бескрайнем пейзаже" loading="lazy"/>
         <figcaption>Клапан превращает закладку в букву «D» · 01</figcaption>
       </figure>
       <div><p class="eyebrow">Режиссёрская работа с текстом</p><h2>Читатель становится туристом</h2><p>Как и Памеле, ему не дают просто листать куда угодно: где-то нужно потянуть, где-то заглянуть в щель, где-то развернуть страницу целиком</p></div>
@@ -148,6 +151,11 @@
           <dl><dt>В зине</dt><dd>Бумажная гармошка</dd></dl>
         </div>
       </header>
+      <div class="slogan__controls">
+        <button type="button" class="slogan__prev" aria-label="Прокрутить плакат влево" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+        <div class="slogan__track" aria-hidden="true"><span></span></div>
+        <button type="button" class="slogan__next" aria-label="Прокрутить плакат вправо"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
       <div class="slogan__scroller" tabindex="0" aria-label="Горизонтальная развёртка фразы">
         <img class="slogan-strip-image" src="./assets/slogan-strip.svg" width="2937" height="261" alt="Игра — не забава, а подготовка к труду!"/>
       </div>
@@ -180,19 +188,19 @@
 
       <div class="gallery-result__grid">
         <figure class="gallery-result__card gallery-result__card--gold">
-          <div class="gallery-result__media"><img src="./assets/04-gold-circles.webp" alt="Разворот зина с золотой фольгой и красными кругами" loading="lazy"/></div>
+          <div class="gallery-result__media"><img src="./assets/04-gold-circles.webp" width="1200" height="1500" alt="Разворот зина с золотой фольгой и красными кругами" loading="lazy"/></div>
           <figcaption>Золото ловит свет, оно появляется там, где купола вспыхивают в солнечных лучах · 01</figcaption>
         </figure>
         <figure class="gallery-result__card gallery-result__card--oni">
-          <div class="gallery-result__media"><img src="./assets/05-slits-oni.png" alt="Разворот зина с повторяющимися словами ОНИ и прорезями" loading="lazy"/></div>
+          <div class="gallery-result__media"><img src="./assets/05-slits-oni.png" width="1200" height="1500" alt="Разворот зина с повторяющимися словами ОНИ и прорезями" loading="lazy"/></div>
           <figcaption>ОНИ оказывают давление и сужают угол обзора · 02</figcaption>
         </figure>
         <figure class="gallery-result__card gallery-result__card--accordion">
-          <div class="gallery-result__media"><img src="./assets/02-accordion.webp" alt="Зин с полностью раскрытой красной бумажной гармошкой" loading="lazy"/></div>
+          <div class="gallery-result__media"><img src="./assets/02-accordion.webp" width="1200" height="1500" alt="Зин с полностью раскрытой красной бумажной гармошкой" loading="lazy"/></div>
           <figcaption>Плакат выходит за пределы зина · 03</figcaption>
         </figure>
         <figure class="gallery-result__card gallery-result__card--pamela">
-          <div class="gallery-result__media"><img src="./assets/06-pamela-portrait.webp" alt="Финальный разворот зина с портретом Памелы Трэверс" loading="lazy"/></div>
+          <div class="gallery-result__media"><img src="./assets/06-pamela-portrait.webp" width="1200" height="1500" alt="Финальный разворот зина с портретом Памелы Трэверс" loading="lazy"/></div>
           <figcaption>Мир глазами Памелы: серый и красный становятся цветами её восприятия · 04</figcaption>
         </figure>
       </div>

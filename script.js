@@ -12,16 +12,32 @@ updateProgress();
 window.addEventListener("scroll", updateProgress, { passive: true });
 window.addEventListener("resize", updateProgress);
 
-const chapterObserver = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible && routeCount) routeCount.textContent = `${visible.target.dataset.step}—07`;
-  },
-  { threshold: [0.12, 0.35, 0.6], rootMargin: "-15% 0px -45% 0px" }
-);
-chapters.forEach((chapter) => chapterObserver.observe(chapter));
+const navLinks = [...document.querySelectorAll(".topbar__nav a")];
+let navFrame = 0;
+function updateChapter() {
+  navFrame = 0;
+  let active = chapters[0];
+  const line = Math.min(window.innerHeight * .42, 280);
+  for (const chapter of chapters) {
+    if (chapter.getBoundingClientRect().top <= line) active = chapter;
+  }
+  if (routeCount && active) routeCount.textContent = `${active.dataset.step}—07`;
+  let activeLink = null;
+  for (const link of navLinks) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target && target.getBoundingClientRect().top <= line) activeLink = link;
+  }
+  navLinks.forEach(link => {
+    if (link === activeLink) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+function requestChapter() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateChapter);
+}
+updateChapter();
+window.addEventListener("scroll", requestChapter, { passive: true });
+window.addEventListener("resize", requestChapter);
 
 const analysisTabs = [...document.querySelectorAll(".analysis-tab")];
 const analysisMount = document.querySelector("#analysis-image");
@@ -129,11 +145,13 @@ function collapseSource() {
   const sourceToggleLabel = document.querySelector(".analysis__counter-action");
   if (!analysisSection || !sourceToggle || !sourceToggleLabel) return;
   analysisSection.classList.remove("is-expanded");
+  analysisDocument?.setAttribute("role", "img");
   sourceToggle.setAttribute("aria-expanded", "false");
-  sourceToggle.setAttribute("aria-label", "Показать весь исходный текст");
-  sourceToggleLabel.textContent = "ЧИТАТЬ ВЕСЬ ИСХОДНИК ↗";
+  sourceToggle.setAttribute("aria-label", "Развернуть текст");
+  sourceToggleLabel.textContent = "Развернуть текст";
 }
 
+let tabChangeTimer;
 function activateTab(tab) {
   const index = analysisTabs.indexOf(tab);
   collapseSource();
@@ -144,7 +162,8 @@ function activateTab(tab) {
     item.tabIndex = selected ? 0 : -1;
   });
   analysisDocument?.classList.add("is-changing");
-  window.setTimeout(() => {
+  clearTimeout(tabChangeTimer);
+  tabChangeTimer = window.setTimeout(() => {
     if (analysisDocument) {
       const nextDocument = buildAnalysisDocument(index);
       analysisDocument.replaceWith(nextDocument);
@@ -171,21 +190,22 @@ const sourceToggle = document.querySelector(".analysis__counter");
 const sourceToggleLabel = document.querySelector(".analysis__counter-action");
 const analysisSection = document.querySelector(".analysis");
 sourceToggle?.addEventListener("click", () => {
-  if (!window.matchMedia("(max-width: 900px)").matches || !analysisSection || !sourceToggleLabel) return;
+  if (!analysisSection || !sourceToggleLabel) return;
   const expanded = analysisSection.classList.toggle("is-expanded");
+  if (expanded) analysisDocument?.removeAttribute("role");
+  else analysisDocument?.setAttribute("role", "img");
   sourceToggle.setAttribute("aria-expanded", String(expanded));
-  sourceToggle.setAttribute("aria-label", expanded ? "Свернуть исходный текст" : "Показать весь исходный текст");
-  sourceToggleLabel.textContent = expanded ? "СВЕРНУТЬ ИСХОДНИК ↑" : "ЧИТАТЬ ВЕСЬ ИСХОДНИК ↗";
+  sourceToggle.setAttribute("aria-label", expanded ? "Свернуть текст" : "Развернуть текст");
+  sourceToggleLabel.textContent = expanded ? "Свернуть текст" : "Развернуть текст";
 });
-window.addEventListener("resize", () => {
-  if (!window.matchMedia("(max-width: 900px)").matches) collapseSource();
-});
+
 
 const scroller = document.querySelector(".slogan__scroller");
 let dragStart = 0;
 let scrollStart = 0;
 let dragging = false;
 scroller?.addEventListener("pointerdown",(event) => {
+  if (event.pointerType === "touch" || event.button !== 0) return;
   dragging = true;
   dragStart = event.clientX;
   scrollStart = scroller.scrollLeft;
@@ -199,6 +219,29 @@ scroller?.addEventListener("pointermove",(event) => {
 function stopDragging() { dragging = false; scroller?.classList.remove("is-dragging"); }
 scroller?.addEventListener("pointerup",stopDragging);
 scroller?.addEventListener("pointercancel",stopDragging);
+scroller?.addEventListener("lostpointercapture",stopDragging);
+scroller?.addEventListener("dragstart", event => event.preventDefault());
+
+const prevSlogan = document.querySelector(".slogan__prev");
+const nextSlogan = document.querySelector(".slogan__next");
+const sloganTrack = document.querySelector(".slogan__track span");
+function updateSlogan() {
+  if (!scroller || !prevSlogan || !nextSlogan || !sloganTrack) return;
+  const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+  const x = scroller.scrollLeft;
+  prevSlogan.disabled = x <= 2;
+  nextSlogan.disabled = x >= max - 2;
+  sloganTrack.style.width = `${max ? Math.max(0, Math.min(1, x / max)) * 100 : 100}%`;
+}
+function moveSlogan(direction) {
+  scroller?.scrollBy({left: direction * scroller.clientWidth * .72,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+prevSlogan?.addEventListener("click", () => moveSlogan(-1));
+nextSlogan?.addEventListener("click", () => moveSlogan(1));
+scroller?.addEventListener("scroll", updateSlogan, {passive:true});
+window.addEventListener("resize", updateSlogan);
+updateSlogan();
 
 // Typographic wrapping: headings balance; running copy avoids awkward final lines.
 const typographyStyle = document.createElement("style");
