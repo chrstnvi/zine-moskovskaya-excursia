@@ -1,67 +1,25 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="theme-color" content="#ff140d"/>
-  <meta name="description" content="Кейс экспериментального зина по путевым заметкам Памелы Трэверс: от ритма текста до физической режиссуры чтения."/>
-  <title>Московская экскурсия — зин</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
-  <link rel="stylesheet" href="./styles.css?v=20260907-1928"/>
-  <script src="./script.js?v=20260907-1910" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">К содержанию</a>
-
-  <header class="topbar" aria-label="Навигация по кейсу">
-    <a class="topbar__mark" href="#case" aria-label="К началу кейса">
-      <span class="topbar__square" aria-hidden="true"></span>
-      <span>Московская экскурсия</span>
-    </a>
-    <nav class="topbar__nav">
-      <a href="#reading">Текст</a>
-      <a href="#idea">Идея</a>
-      <a href="#prototype">Прототип</a>
-      <a href="#result">Результат</a>
-    </nav>
-  </header>
-
-  <aside class="route" aria-hidden="true">
-    <span class="route__word">Пойдёмте!</span>
-    <span class="route__track"><span class="route__bar"></span></span>
-    <span class="route__count">01—07</span>
-  </aside>
-
-  <main id="main">
-    <section class="hero chapter" id="case" data-step="01">
-      <div class="hero__copy">
-        <p class="eyebrow">Деконструкция текста → физический зин</p>
-        <h1><span>Московская</span><span>экскурсия</span></h1>
-        <p class="hero__lead">Экспериментальный зин по путевым заметкам Памелы Трэверс, в котором текст управляет не только взглядом, но и руками читателя</p>
-        <dl class="project-meta">
-          <div><dt>Формат</dt><dd>Квадратный зин, 40 страниц, ручные механики</dd></div>
-          <div><dt>Роль</dt><dd>Анализ текста, концепция, дизайн и прототип</dd></div>
-          <div><dt>Срок</dt><dd>Два дня: от чтения до физического объекта</dd></div>
-        </dl>
-      </div>
-      <figure class="hero__visual">
-        <img src="./assets/01-cover.webp" width="1254" height="1254" alt="Квадратный серый зин с красным квадратом, датой 1934 и красной прошивкой"/>
-        <figcaption>Campus DesignWorkout · Do you read me? · June</figcaption>
-      </figure>
-    </section>
-
-    <section class="brief chapter" id="brief" data-step="02">
-      <header class="brief__head">
-        <p class="eyebrow">Задача воркшопа</p>
-        <h2>Найти ритм внутри текста и превратить его в форму</h2>
-      </header>
-      <div class="brief__days">
-        <article><span>День 1</span><h3>Разобрать</h3><p>Выбрать текст, разметить его повторы, действия, интонации и смысловые ударения</p></article>
-        <article><span>День 2</span><h3>Собрать</h3><p>Перевести найденный ритм в последовательность страниц, клапанов, окон и разворотов</p></article>
-      </div>
-    </section>
-
-    <section class="opening chapter" id="reading" data-step="03">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#bfbfbf"><title>Московская экскурсия — Кристина Зиндович</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script><script defer src="editorial.js"></script></head>
+<body><a class="skip-link" href="#main">К содержанию</a>
+<header class="topbar"><a class="brand" href="#case" aria-label="На начало"><b></b>Кристина Зиндович</a><nav aria-label="Разделы"><a href="#reading">Исследование</a><a href="#idea">Идея</a><a href="#prototype">Прототип</a><a href="#result">Зин</a></nav></header>
+<aside class="route" aria-hidden="true"><span class="route__bar"></span><span class="route__count">01</span></aside>
+<main id="main">
+<section class="hero chapter" id="case" data-step="01">
+  <div class="hero-kicker"><span>Памела Трэверс, 1934</span><span>Экспериментальный зин, 2026</span></div>
+  <h1>МОСКОВСКАЯ<br>ЭКСКУРСИЯ</h1>
+  <div class="hero-shelf">
+    <div class="hero-copy"><p>Текст, который управляет не только взглядом, но и руками читателя.</p><a class="start" href="#source">Пойдёмте! <span>↓</span></a></div>
+    <div class="hero-object">
+      <button id="hero-book" class="hero-book" type="button" aria-expanded="false" aria-label="Открыть зин">
+        <span class="book-open"><img src="assets/editorial/large-01.png" alt="Левая сторона первого разворота"><img src="assets/editorial/large-02.png" alt="Правая сторона первого разворота"></span>
+        <span class="book-cover"><img src="assets/editorial/large-00.png" alt="Обложка: красный квадрат и дата 1934"><span class="cover-thread"></span></span>
+      </button>
+      <span class="object-label" id="book-label">Нажми на обложку</span>
+    </div>
+    <div class="hero-facts"><span>Campus DesignWorkout<br>Do you read me?</span><span>Анализ, концепция,<br>дизайн и прототип</span><span>Два дня</span></div>
+  </div>
+</section>
+    <section class="opening chapter" id="source" data-step="03">
       <div class="opening__label">
         <p class="eyebrow">Сначала прочитать</p>
         <p class="opening__aside">Памела Трэверс<br/>«Московская экскурсия»<br/>1934</p>
@@ -78,7 +36,18 @@
       </div>
     </section>
 
-    <section class="analysis" aria-labelledby="analysis-title">
+    <section class="brief chapter" id="brief" data-step="02">
+      <header class="brief__head">
+        <p class="eyebrow">Задача воркшопа</p>
+        <h2>Найти ритм внутри текста и превратить его в форму</h2>
+      </header>
+      <div class="brief__days">
+        <article><span>День 1</span><h3>Разобрать</h3><p>Выбрать текст, разметить его повторы, действия, интонации и смысловые ударения</p></article>
+        <article><span>День 2</span><h3>Собрать</h3><p>Перевести найденный ритм в последовательность страниц, клапанов, окон и разворотов</p></article>
+      </div>
+    </section>
+
+    <section class="analysis" id="reading" aria-labelledby="analysis-title">
       <div class="analysis__copy">
         <p class="eyebrow">Препарирование</p>
         <h2 id="analysis-title">Пять проходов по одному тексту</h2>
@@ -99,113 +68,41 @@
       </div>
     </section>
 
-    <section class="thesis chapter" id="idea" data-step="04">
-      <p class="eyebrow">Найденная идея</p>
-      <h2>Ритм текста стал сценарием для зина</h2>
-      <p class="thesis__lead">Памелу постоянно направляют, торопят и не пускают туда, куда она хочет попасть. Зин перенимает роль гида и начинает управлять руками читателя</p>
-      <div class="thesis__equation" aria-label="Формула концепции"><span>Текст</span><b>→</b><span>Жест</span><b>→</b><span>Смысл</span></div>
-    </section>
 
-    <section class="route-map" aria-labelledby="route-title">
-      <header><p class="eyebrow">Из текста в объект</p><h2 id="route-title">Как текст превратился в механику</h2></header>
-      <ol>
-        <li><span>01</span><h3>Пейзаж тянется</h3><p>Фраза «миля за милей» становится длинной полосой, которую нужно вытащить и снова свернуть</p></li>
-        <li><span>02</span><h3>Москва пузырится</h3><p>Круг связывает пузырь, солнце, луковичный купол и взгляд России на Восток</p></li>
-        <li><span>03</span><h3>ОНИ приближаются</h3><p>Повтор сначала едва заметен, затем становится громче, теснее и агрессивнее</p></li>
-        <li><span>04</span><h3>Не пускают</h3><p>Текст сужается до стены. В церковь приходится проникать через маленькую прорезь</p></li>
-        <li><span>05</span><h3>Плакат не помещается</h3><p>Лозунг из детских яслей растягивается в длинную гармошку и вылезает далеко за формат зина</p></li>
-        <li><span>06</span><h3>Всё это видела Памела</h3><p>Финальный портрет возвращает к тому, что Москва в зине — не объективная Москва, а её впечатление от поездки</p></li>
-      </ol>
-    </section>
-
-    <section class="spread-feature spread-feature--flap">
-      <figure>
-        <img src="./assets/03-d-flap.webp" width="1448" height="1086" alt="Разворот зина с красным клапаном в форме буквы Д и текстом о бескрайнем пейзаже" loading="lazy"/>
-        <figcaption>Клапан превращает закладку в букву «D» · 01</figcaption>
-      </figure>
-      <div><p class="eyebrow">Режиссёрская работа с текстом</p><h2>Читатель становится туристом</h2><p>Как и Памеле, ему не дают просто листать куда угодно: где-то нужно потянуть, где-то заглянуть в щель, где-то развернуть страницу целиком</p></div>
-    </section>
-
-    <section class="palette chapter" data-step="05">
-      <header><p class="eyebrow">Визуальная система</p><h2><span>Серый, </span><span>красный</span><span>и немного золота</span></h2></header>
-      <div class="palette__row palette__row--gray"><span>01</span><h3>Серый</h3><p>Цвет дороги, бескрайнего пейзажа и Москвы, которую Трэверс сначала видит почти бесцветной</p></div>
-      <div class="palette__row palette__row--red"><span>02</span><h3>Красный</h3><p>Чем ближе Москва, тем больше красного: напряжение, запреты, плакаты и наступающие «ОНИ»</p></div>
-      <div class="palette__gold">
-        <div><span>03</span><h3>Золото</h3><p>Одно исключение из двухцветной системы — золотая фольга там, где купола вспыхивают в солнечных лучах</p></div>
-      </div>
-      <div class="palette__row palette__row--type">
-        <span aria-hidden="true">04</span>
-        <h3>Gramatika</h3>
-        <div class="palette__type-copy"><p>Шрифтовое направление — Gramatika Романа Горницкого. Shifted-начертание продолжает механику зина: текст смещается, разрывает ровную строку и заставляет взгляд двигаться</p><a class="palette__typeface-ref" href="https://type.tmpstate.net/preview/Gramatika/Regular/overview/" target="_blank" rel="noreferrer">Gramatika — Roman Gornitsky / The Temporary State</a></div>
-      </div>
-    </section>
-
-    <section class="slogan" aria-labelledby="slogan-title">
-      <header>
-        <div><p class="eyebrow">Самая длинная фраза — самая длинная деталь</p><h2 id="slogan-title">Потяни вправо →</h2></div>
-        <div class="slogan__meta">
-          <dl><dt>В интерфейсе</dt><dd>Горизонтальный скролл</dd></dl>
-          <dl><dt>В зине</dt><dd>Бумажная гармошка</dd></dl>
-        </div>
-      </header>
-      <div class="slogan__scroller" tabindex="0" aria-label="Горизонтальная развёртка фразы">
-        <img class="slogan-strip-image" src="./assets/slogan-strip.svg" width="2937" height="261" alt="Игра — не забава, а подготовка к труду!"/>
-      </div>
-    </section>
-
-    <section class="prototype chapter" id="prototype" data-step="06">
-      <div class="prototype__layout">
-        <header class="prototype__intro">
-          <p class="eyebrow">День 2 · Верстаем, печатаем, режем</p>
-          <h2><span>Х&#1091;як, х&#1091;як —</span><span>и в продакшн</span></h2>
-          <div class="prototype__lead">
-            <p>На второй день я собрала всё руками и начала челленджить собственную идею: понятно ли, куда лезть, что тянуть, что открывать и можно ли потом собрать зин обратно</p>
-            <p>Вместо аккуратного макета появился прототип, собранный тяп-ляп из скотча, клея и конфетной фольги</p>
-          </div>
-        </header>
-        <figure class="prototype-photo prototype-photo--tools"><img src="./assets/prototype-01-tools.jpeg" alt="Инструменты и черновой прототип" loading="lazy"/><figcaption>Инструменты · 01</figcaption></figure>
-        <figure class="prototype-photo prototype-photo--worktable"><img src="./assets/prototype-02-worktable.jpeg" alt="Рабочий стол во время сборки прототипа" loading="lazy"/><figcaption>Рабочий стол во время сборки · 02</figcaption></figure>
-        <figure class="prototype-photo prototype-photo--route"><img src="./assets/prototype-03-route.jpeg" alt="Схема маршрута и бумажный прототип" loading="lazy"/><figcaption>Схема маршрута и бумажный прототип · 03</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="result chapter gallery-result" id="result" data-step="07">
-      <header class="gallery-result__header">
-        <div class="gallery-result__title">
-          <p class="eyebrow">Развороты · 01—04</p>
-          <h2><span>Мне просто</span><span>посмотреть</span></h2>
-        </div>
-        <p class="gallery-result__copy">Прототип быстро показал, что работает: щель правда заставляет лезть внутрь, «ОНИ» начинают давить, а гармошка просится наружу. И что ещё надо чинить: прорези, сборку и настоящую фольгу</p>
-      </header>
-
-      <div class="gallery-result__grid">
-        <figure class="gallery-result__card gallery-result__card--gold">
-          <div class="gallery-result__media"><img src="./assets/04-gold-circles.webp" alt="Разворот зина с золотой фольгой и красными кругами" loading="lazy"/></div>
-          <figcaption>Золото ловит свет, оно появляется там, где купола вспыхивают в солнечных лучах · 01</figcaption>
-        </figure>
-        <figure class="gallery-result__card gallery-result__card--oni">
-          <div class="gallery-result__media"><img src="./assets/05-slits-oni.png" alt="Разворот зина с повторяющимися словами ОНИ и прорезями" loading="lazy"/></div>
-          <figcaption>ОНИ оказывают давление и сужают угол обзора · 02</figcaption>
-        </figure>
-        <figure class="gallery-result__card gallery-result__card--accordion">
-          <div class="gallery-result__media"><img src="./assets/02-accordion.webp" alt="Зин с полностью раскрытой красной бумажной гармошкой" loading="lazy"/></div>
-          <figcaption>Плакат выходит за пределы зина · 03</figcaption>
-        </figure>
-        <figure class="gallery-result__card gallery-result__card--pamela">
-          <div class="gallery-result__media"><img src="./assets/06-pamela-portrait.webp" alt="Финальный разворот зина с портретом Памелы Трэверс" loading="lazy"/></div>
-          <figcaption>Мир глазами Памелы: серый и красный становятся цветами её восприятия · 04</figcaption>
-        </figure>
-      </div>
-
-      <div class="ending">
-        <p class="ending__label">Итог</p>
-        <blockquote>Памела по Москве ходила — и читателю придётся</blockquote>
-        <p class="ending__copy">За два дня получился готовый к печати зин. Главное, я успела проверить: текст действительно можно читать не только глазами. Где-то его приходится вытаскивать, где-то — искать, а где-то он буквально не пускает дальше</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
+<section class="idea chapter" id="idea" data-step="04">
+  <div class="idea-intro"><h2>Памелу<br>не пускают.</h2><p>Памелу постоянно направляют, торопят и не пускают туда, куда она хочет попасть. Зин перенимает роль гида и начинает управлять руками читателя.</p></div>
+  <div class="equation"><span>Текст</span><i>→</i><span>Жест</span><i>→</i><span>Смысл</span></div>
+  <p class="idea-foot">Ритм текста стал сценарием для зина.</p>
+</section>
+<section class="scene landscape" aria-labelledby="landscape-title">
+  <header class="scene-head"><div><p class="section-label">Механика · Закладка</p><h2 id="landscape-title">Миля за милей.</h2></div><p>Фраза становится длинной полосой, которую нужно вытащить и снова свернуть. Пейзаж буквально длится.</p></header>
+  <div class="landscape-stage">
+    <div class="fold-track"><img id="landscape-strip" src="assets/editorial/gray.png" alt="Закладка из зина с растянутой строкой текста"></div>
+    <button class="strip-handle" id="strip-toggle" type="button" aria-expanded="false">Потянуть ←</button>
+    <div class="mini-book"><img src="assets/editorial/large-00.png" alt="Обложка зина"></div>
+  </div>
+</section>
+<section class="scene arrival" aria-label="Священная Москва">
+  <div class="arrival-art"><img src="assets/editorial/large-05.png" alt="Левая половина надписи «Москва»"><img src="assets/editorial/large-06.png" alt="Правая половина надписи «Москва»"></div>
+  <div class="arrival-note"><p>Москва у Трэверс не появляется. Она кипит, пузырится и поглощает.</p><span>Разворот из печатного макета</span></div>
+</section>
+<section class="scene circles" aria-labelledby="circles-title"><header class="scene-head"><div><p class="section-label">Механика · Фольга</p><h2 id="circles-title">Как она кипит<br>и пузырится.</h2></div><p>Круг связывает пузырь, солнце, луковичный купол и взгляд России на Восток. Золото — единственное исключение из серо-красной системы.</p></header>
+  <div class="foil-stage" tabindex="0" aria-label="Золотой круг, движущийся блик"><div class="disc red-disc"></div><div class="disc gold-disc"></div><figure><img src="assets/editorial/photo-6.jpg" alt="Физический разворот с кругом из золотой фольги"><figcaption>Фольга на бумажном прототипе</figcaption></figure></div>
+</section>
+<section class="scene pressure" aria-labelledby="pressure-title"><div class="pressure-copy"><p class="section-label">Механика · Прорези</p><h2 id="pressure-title">Нас не пускают.</h2><p>Мифические «ОНИ» сначала едва заметны, затем становятся громче, теснее и агрессивнее. В книге приходится заглядывать через отверстия.</p></div>
+  <div class="pressure-stage"><div class="oni-field" aria-hidden="true"><span>ОНИ</span><span>ОНИ</span><span>ОНИ</span><span>ОНИ</span><span>ОНИ</span></div><div class="window-paper"><div class="window-image"><img src="assets/editorial/large-09.png" alt="Разворот с повторяющимися ОНИ"><img src="assets/editorial/large-10.png" alt="Красная страница с прорезями"></div><div class="slit-mask"></div></div><button id="slit-toggle" type="button" class="scene-button" aria-expanded="false">Приподнять лист ↗</button></div>
+</section>
+<section class="scene slogan" aria-labelledby="slogan-title"><header class="scene-head"><div><p class="section-label">Механика · Гармошка</p><h2 id="slogan-title">Плакат не помещается.</h2></div><p>Лозунг из детских яслей вылезает далеко за формат зина. Разверни его вправо.</p></header>
+ <div class="slogan__scroller" tabindex="0" aria-label="Горизонтальная развёртка плаката"><img src="assets/editorial/slogan-strip.svg" alt="Игра — не забава, а подготовка к труду!"></div><div class="slogan-controls"><button id="poster-prev" type="button" aria-label="Свернуть плакат">←</button><input id="poster-progress" aria-label="Положение гармошки" type="range" min="0" max="100" value="0"><button id="poster-next" type="button" aria-label="Развернуть плакат">→</button></div>
+</section>
+<section class="palette chapter" data-step="05"><header class="scene-head"><div><h2>Серый.<br>Красный.</h2></div><p>Цвет дороги, бескрайнего пейзажа и Москвы. Чем ближе город, тем больше красного: напряжение, запреты и наступающие «ОНИ».</p></header><div class="palette-sample"><span>Серый</span><span>Красный</span><span>Золото — фольга</span></div><div class="type-specimen"><p>Gramatika</p><div>Шрифтовое направление зина — Gramatika Романа Горницкого. Shifted-начертание смещает и разрывает строку.<br><a href="https://type.tmpstate.net/preview/Gramatika/Regular/overview/" target="_blank" rel="noreferrer">The Temporary State ↗</a></div></div></section>
+<section class="prototype chapter" id="prototype" data-step="06"><header class="scene-head"><div><p class="section-label">День 2 · Верстаем, печатаем, режем</p><h2>Хуяк, хуяк —<br>и в продакшн.</h2></div><div><p>На второй день я собрала всё руками и начала челленджить собственную идею: понятно ли, куда лезть, что тянуть, что открывать и можно ли потом собрать зин обратно.</p><p>Вместо аккуратного макета появился прототип, собранный тяп-ляп из скотча, клея и конфетной фольги.</p></div></header>
+<div class="prototype-photos"><figure><img src="assets/editorial/photo-2.jpg" alt="Рука вытягивает длинную складную закладку"><figcaption>Закладка</figcaption></figure><figure><img src="assets/editorial/photo-11.jpg" alt="Золотая страница с прорезью в физическом зине"><figcaption>Прорезь</figcaption></figure><figure><img src="assets/editorial/photo-16.jpg" alt="Полностью раскрытый плакат на столе"><figcaption>Гармошка в полном размере</figcaption></figure></div></section>
+<section class="result chapter" id="result" data-step="07"><header class="scene-head"><div><p class="section-label">20 остановок · Оригинальный макет</p><h2>Мне просто<br>посмотреть.</h2></div><p>Прототип быстро показал, что работает: щель правда заставляет лезть внутрь, «ОНИ» начинают давить, а гармошка просится наружу.</p></header>
+<div class="reader" aria-label="Просмотр оригинальных разворотов"><div class="reader-spread" id="reader-spread"><img id="page-left" alt="" hidden><img id="page-right" src="assets/editorial/large-00.png" alt="Обложка"></div><div class="reader-ui"><button type="button" id="reader-back" aria-label="Предыдущий разворот">←</button><div><span id="reader-number">01 / 20</span><strong id="reader-title" aria-live="polite">Обложка</strong></div><button type="button" id="reader-next" aria-label="Следующий разворот">→</button></div><input id="reader-range" type="range" min="0" max="19" value="0" aria-label="Номер разворота"></div>
+<div class="reader-index" id="reader-index" aria-label="Оглавление зина"></div></section>
+<section class="ending"><div class="portrait"><img src="assets/editorial/large-33.jpg" alt="Портрет Памелы Трэверс"><img src="assets/editorial/large-34.jpg" alt="Правая сторона финального разворота"></div><div class="ending-copy"><blockquote>Памела по Москве ходила — и читателю придётся.</blockquote><p>За два дня получился готовый к печати зин. Главное, я успела проверить: текст действительно можно читать не только глазами.</p><a href="#case">Вернуться к началу ↑</a></div></section>
+</main>  <footer>
     <div class="footer__brand">
       <strong>Московская экскурсия</strong>
       <span>Design, concept & prototype — Кристина Зиндович · 2026</span>
@@ -220,5 +117,4 @@
       <a href="#case">Наверх ↑</a>
     </nav>
   </footer>
-</body>
-</html>
+</body></html>
